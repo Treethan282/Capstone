@@ -1,4 +1,7 @@
 # List your dependencies here, one per line, with the version you used. For example:
 # pandas==2.2.3
-#
+pandas
+scikit-learn
+matplotlib
+imbalanced-learn
 # If you use uv instead, delete this file and commit pyproject.toml and uv.lock.
