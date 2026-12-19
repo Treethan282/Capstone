@@ -1,0 +1,254 @@
+1. baseline model with only distance km as the variable and late delivery as the target
+Rows used after exact duplicates and missing model values: 150000
+Split sizes: train=120000 (80%), validation=15000 (10%), test=15000 (10%)
+Test accuracy:  0.890
+Test precision: 0.000
+Test recall:    0.000
+Test F1 score:  0.000
+Test ROC AUC:   0.597
+Confusion matrix (rows=actual, columns=predicted; 0=on time, 1=late):
+[[13355     0]
+ [ 1645     0]]
+
+2. added parcel weight as a variable
+Rows used after exact duplicates and missing model values: 144127
+Split sizes: train=115301 (80%), validation=14413 (10%), test=14413 (10%)
+Test accuracy:  0.891
+Test precision: 0.000
+Test recall:    0.000
+Test F1 score:  0.000
+Test ROC AUC:   0.595
+Confusion matrix (rows=actual, columns=predicted; 0=on time, 1=late):
+[[12837     0]
+ [ 1576     0]]
+
+ 3. added branch as a metric, one hot encoded.
+ Rows used after exact duplicates and missing model values: 144127
+Split sizes: train=115301 (80%), validation=14413 (10%), test=14413 (10%)
+Test accuracy:  0.890
+Test precision: 0.000
+Test recall:    0.000
+Test F1 score:  0.000
+Test ROC AUC:   0.622
+Confusion matrix (rows=actual, columns=predicted; 0=on time, 1=late):
+[[12834     3]
+ [ 1576     0]]
+
+
+ 4. added delivery priority as a metric. precision score increased form 0 to 0.375
+ Rows used after exact duplicates and missing model values: 144127
+Split sizes: train=115301 (80%), validation=14413 (10%), test=14413 (10%)
+Test accuracy:  0.891
+Test precision: 0.375
+Test recall:    0.002
+Test F1 score:  0.004
+Test ROC AUC:   0.650
+Confusion matrix (rows=actual, columns=predicted; 0=on time, 1=late):
+[[12832     5]
+ [ 1573     3]]
+
+ 5.
+ Rows used after exact duplicates and missing model values: 144127
+Test accuracy:  0.890
+Test precision: 0.250
+Test recall:    0.001
+Test F1 score:  0.001
+Test ROC AUC:   0.655
+Confusion matrix (rows=actual, columns=predicted; 0=on time, 1=late):
+[[25667     6]
+ [ 3151     2]]
+
+
+ 6. adding vehicle type as a variable. big jump in precision score.
+ Rows used after exact duplicates and missing model values: 138272
+Split sizes: train=110617 (80%), validation=13827 (10%), test=13828 (10%)
+Test accuracy:  0.891
+Test precision: 0.636
+Test recall:    0.005
+Test F1 score:  0.009
+Test ROC AUC:   0.657
+Confusion matrix (rows=actual, columns=predicted; 0=on time, 1=late):
+[[12311     4]
+ [ 1506     7]]
+
+
+ 7. removing driver id. expected precision to increase but did the opposite
+ Rows used after exact duplicates and missing model values: 138272
+Split sizes: train=110617 (80%), validation=13827 (10%), test=13828 (10%)
+Test accuracy:  0.891
+Test precision: 0.545
+Test recall:    0.004
+Test F1 score:  0.008
+Test ROC AUC:   0.661
+Confusion matrix (rows=actual, columns=predicted; 0=on time, 1=late):
+[[12310     5]
+ [ 1507     6]]
+
+
+8. added parcel type. why did evaluation matrix go down?
+ Rows used after exact duplicates and missing model values: 138272
+Test accuracy:  0.890223
+Test precision: 0.333333
+Test recall:    0.003305
+Test F1 score:  0.006545
+Test ROC AUC:   0.678518
+Confusion matrix (rows=actual, columns=predicted; 0=on time, 1=late):
+[[12305    10]
+ [ 1508     5]]
+
+
+ 9. trying with KNN model
+ Rows used after exact duplicates and missing model values: 138272
+Split sizes: train=110617 (80%), validation=13827 (10%), test=13828 (10%)
+Test accuracy:  0.880822
+Test precision: 0.245283
+Test recall:    0.042961
+Test F1 score:  0.073116
+Test ROC AUC:   0.571843
+Confusion matrix (rows=actual, columns=predicted; 0=on time, 1=late):
+[[12115   200]
+ [ 1448    65]]
+
+ 10. trying decision trees. decided to go with decision trees
+ Rows used after exact duplicates and missing model values: 138272
+Split sizes: train=110617 (80%), validation=13827 (10%), test=13828 (10%)
+Test accuracy:  0.819352
+Test precision: 0.148967
+Test recall:    0.138136
+Test F1 score:  0.143347
+Test ROC AUC:   0.520591
+Confusion matrix (rows=actual, columns=predicted; 0=on time, 1=late):
+[[11121  1194]
+ [ 1304   209]]
+
+
+ 11. changed parameters of decision treesSelected on validation: max_depth=4, min_samples_leaf=1, threshold=0.5, recall=0.838, precision=0.140, F2=0.419
+Rows used after exact duplicates and missing model values: 138272
+Split sizes: train=110617 (80%), validation=13827 (10%), test=13828 (10%)
+Test threshold:  0.5
+Test accuracy:  0.670524
+Test precision: 0.176208
+Test recall:    0.547257
+Test F1 score:  0.266581
+Test ROC AUC:   0.656122
+Confusion matrix (rows=actual, columns=predicted; 0=on time, 1=late):
+[[8444 3871]
+ [ 685  828]]
+
+
+ 12. threshold changed to 0.4
+ Selected on validation: max_depth=4, min_samples_leaf=1, threshold=0.4, recall=0.838, precision=0.140, F2=0.419
+Rows used after exact duplicates and missing model values: 138272
+Split sizes: train=110617 (80%), validation=13827 (10%), test=13828 (10%)
+Test threshold:  0.4
+Test accuracy:  0.390657
+Test precision: 0.135813
+Test recall:    0.851950
+Test F1 score:  0.234278
+Test ROC AUC:   0.656122
+Confusion matrix (rows=actual, columns=predicted; 0=on time, 1=late):
+[[4113 8202]
+ [ 224 1289]]
+
+
+ 13.added num stops on route.
+ Selected on validation: max_depth=8, min_samples_leaf=25, threshold=0.4, recall=0.798, precision=0.162, F2=0.447
+Rows used after exact duplicates and missing model values: 132612
+Split sizes: train=106089 (80%), validation=13261 (10%), test=13262 (10%)
+Test threshold:  0.4
+Test accuracy:  0.494420
+Test precision: 0.153917
+Test recall:    0.807320
+Test F1 score:  0.258543
+Test ROC AUC:   0.693457
+Confusion matrix (rows=actual, columns=predicted; 0=on time, 1=late):
+[[5388 6426]
+ [ 279 1169]]
+
+ 14.added driver experience months as a variable. mapped missing values with known driver ids
+ Selected on validation: max_depth=8, min_samples_leaf=10, threshold=0.4, recall=0.775, precision=0.159, F2=0.437
+Rows used after exact duplicates and missing model values: 127406
+Split sizes: train=101924 (80%), validation=12741 (10%), test=12741 (10%)
+Test threshold:  0.4
+Test accuracy:  0.532297
+Test precision: 0.159666
+Test recall:    0.771778
+Test F1 score:  0.264593
+Test ROC AUC:   0.704557
+Confusion matrix (rows=actual, columns=predicted; 0=on time, 1=late):
+[[5710 5642]
+ [ 317 1072]]
+
+
+15. added back missing driver experience and replaced nan values by matching with driver id
+Selected on validation: max_depth=8, min_samples_leaf=25, threshold=0.4, recall=0.798, precision=0.165, F2=0.451
+Rows used after exact duplicates and missing model values: 132612
+Split sizes: train=106089 (80%), validation=13261 (10%), test=13262 (10%)
+Test threshold:  0.4
+Test accuracy:  0.518549
+Test precision: 0.158906
+Test recall:    0.794199
+Test F1 score:  0.264824
+Test ROC AUC:   0.702033
+Confusion matrix (rows=actual, columns=predicted; 0=on time, 1=late):
+[[5727 6087]
+ [ 298 1150]]
+
+16. added an unknown column for num stops on route instead of dropping nan values
+Selected on validation: max_depth=8, min_samples_leaf=25, threshold=0.4, recall=0.812, precision=0.149, F2=0.430
+Rows used after exact duplicates and missing model values: 138272
+Split sizes: train=110617 (80%), validation=13827 (10%), test=13828 (10%)
+Test threshold:  0.4
+Test accuracy:  0.444099
+Test precision: 0.147039
+Test recall:    0.849967
+Test F1 score:  0.250707
+Test ROC AUC:   0.690946
+Confusion matrix (rows=actual, columns=predicted; 0=on time, 1=late):
+[[4855 7460]
+ [ 227 1286]]
+
+
+17. dropping negative values in parcel weight
+
+ Rows used after exact duplicates and missing model values: 136184
+Split sizes: train=108947 (80%), validation=13618 (10%), test=13619 (10%)
+Test threshold:  0.4
+Test accuracy:  0.454879
+Test precision: 0.146989
+Test recall:    0.827748
+Test F1 score:  0.249646
+Test ROC AUC:   0.688917
+Confusion matrix (rows=actual, columns=predicted; 0=on time, 1=late):
+[[4960 7167]
+ [ 257 1235]]
+
+
+18. removed entries where parcel delivery was before pickup time
+Selected on validation: max_depth=8, min_samples_leaf=10, threshold=0.4, recall=0.837, precision=0.148, F2=0.433
+Rows used after exact duplicates and missing model values: 135758
+Split sizes: train=108606 (80%), validation=13576 (10%), test=13576 (10%)
+Test threshold:  0.4
+Test accuracy:  0.434296
+Test precision: 0.140801
+Test recall:    0.813548
+Test F1 score:  0.240055
+Test ROC AUC:   0.673918
+Confusion matrix (rows=actual, columns=predicted; 0=on time, 1=late):
+[[4683 7402]
+ [ 278 1213]]
+
+
+ 19. changed to random forest model. overall improvement
+Selected on validation: max_depth=None, min_samples_leaf=10, threshold=0.4, recall=0.845, precision=0.155, F2=0.447
+Rows used after exact duplicates and missing model values: 135758
+Split sizes: train=108606 (80%), validation=13576 (10%), test=13576 (10%)
+Test threshold:  0.4
+Test accuracy:  0.478639
+Test precision: 0.152766
+Test recall:    0.824279
+Test F1 score:  0.257760
+Test ROC AUC:   0.706064
+Confusion matrix (rows=actual, columns=predicted; 0=on time, 1=late):
+[[5269 6816]
+ [ 262 1229]]
